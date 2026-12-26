@@ -1,21 +1,19 @@
 ---
 title: "识别服务器"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
 language_name: 简体中文
 translation_key: r3el-one-batch-identification
 permalink: /zh-CN/pages/one-batch-identification/
+toc: true
 ---
 
-[返回文档目录](/zh-CN/)
-
-# 识别服务器
+[返回文档目录]({{ '/zh-CN/' | relative_url }})
 
 正常服务器会保持 MCP/ZeroMQ 监听，直到被停止。配置模型 URL 后，启动时恢复中断的任务；已完成或明确停止的批次保持空闲。
 
-**New Batch** 将源目录、目的目录和批次大小发送给服务器，自动执行识别、TMDB 匹配、候选选择、目录保存及媒体移动。先按最多十个一组处理普通文件，再处理匹配的目录项。参见[批次流程](/zh-CN/pages/flowchart/)和[目录模式](/zh-CN/pages/directory-patterns/)。
+**New Batch** 将源目录、目的目录和批次大小发送给服务器，自动执行识别、TMDB 匹配、候选选择、目录保存及媒体移动。先按最多十个一组处理普通文件，再处理匹配的目录项。参见[批次流程]({{ '/zh-CN/pages/flowchart/' | relative_url }})和[目录模式]({{ '/zh-CN/pages/directory-patterns/' | relative_url }})。
 
 显式 `--run-batch` 诊断流程只选取源目录下的普通文件，排除子目录和符号链接，识别文件名并退出。它可以重新载入保留的工作区，跳过已保存结果。仅识别并不会修改源文件；此诊断路径不运行正常的自动导入流程。
 
@@ -39,7 +37,7 @@ permalink: /zh-CN/pages/one-batch-identification/
 
 ## 结果与日志
 
-工作区状态和批次计数见[持久化工作区](/zh-CN/pages/file-states/)。
+工作区状态和批次计数见[持久化工作区]({{ '/zh-CN/pages/file-states/' | relative_url }})。
 
 隐藏文件名（以 `.` 开头）标记为 `unresolved_hidden_file`，尝试次数为零，绝不提交给 LLM。它们仍占用批次名额，并出现在结果和事件日志中。
 
@@ -58,6 +56,7 @@ HTTP、MCP、数据库和传输故障会终止批次，不会悄悄当成识别�
 安装和升级先应用 `EventSchema`，再应用 `WorkspaceSchema`，其中包含匹配生命周期状态。服务器 unit 从 `/etc/r3el/tmdb.env` 加载 TMDB 凭据用于自动匹配。
 
 ## 运行
+{: #run}
 
 从源代码运行时，安装依赖并设置 `DB_HOST`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`（`DB_PORT` 默认为 3306）。初始化两套数据库结构，然后连接 LlamaSrv 的默认推理端口：
 
@@ -88,7 +87,7 @@ sudo systemctl start llamasrv-llm.service
 curl -fsS http://127.0.0.1:51001/health
 ```
 
-等待 HTTP 200 后再启动 R3el 批处理服务器。若使用其他主机或推理端口，在 `/etc/r3el/server.env` 中设置 `R3EL_LLM_URL`；参见[模型连接配置](/zh-CN/pages/configuration/)。
+等待 HTTP 200 后再启动 R3el 批处理服务器。若使用其他主机或推理端口，在 `/etc/r3el/server.env` 中设置 `R3EL_LLM_URL`；参见[模型连接配置]({{ '/zh-CN/pages/configuration/' | relative_url }})。
 
 保持 LlamaSrv 的 `llama.jinja` 启用（默认值），以向 llama-server 传递 `--jinja`。Qwen 模型需要支持工具的聊天模板；参见 [llama.cpp 函数调用文档](https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md)。R3el 启动自己的 stdio MCP 子进程，在每次请求中发送工具定义，执行返回的工具调用，并在需要纠正时回传工具结果。请求使用 `tool_choice: "required"` 和 `parallel_tool_calls: false`，期望获得一个带有 ID、函数名和 JSON 编码参数的结构化 `message.tool_calls` 条目。无需在 LlamaSrv 中注册 R3el 工具或设置 `--mcp-servers-config`。其他应用也可以通过同一模型服务提交并执行自己的工具。
 

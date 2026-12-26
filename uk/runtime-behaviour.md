@@ -1,6 +1,5 @@
 ---
 title: "Поведінка під час роботи"
-author_profile: true
 layout: single
 lang: uk
 locale: uk
@@ -9,9 +8,7 @@ translation_key: r3el-runtime-behaviour
 permalink: /uk/pages/runtime-behaviour/
 ---
 
-[До змісту документації](/uk/)
-
-# Поведінка під час роботи
+[До змісту документації]({{ '/uk/' | relative_url }})
 
 Звичайний запуск служби відновлює перервану обробку, якщо налаштовано URL моделі. Порожня робоча область, завершений пакет або явна команда зупинки залишаються бездіяльними. Саме відкриття сторінки Control **не** запускає новий пакет.
 
@@ -23,4 +20,4 @@ permalink: /uk/pages/runtime-behaviour/
 
 Діагностичний режим `--run-batch` виконує ідентифікацію без звичайного автоматичного зіставлення та імпорту.
 
-Дивіться [схеми пакетної обробки](/uk/pages/flowchart/), [шаблони каталогів](/uk/pages/directory-patterns/), [імпорт і очищення](/uk/pages/import-cleanup/) та [постійну робочу область](/uk/pages/file-states/).
+Дивіться [схеми пакетної обробки]({{ '/uk/pages/flowchart/' | relative_url }}), [шаблони каталогів]({{ '/uk/pages/directory-patterns/' | relative_url }}), [імпорт і очищення]({{ '/uk/pages/import-cleanup/' | relative_url }}) та [постійну робочу область]({{ '/uk/pages/file-states/' | relative_url }}).

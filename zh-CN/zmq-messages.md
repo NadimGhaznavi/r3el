@@ -1,6 +1,5 @@
 ---
 title: "ZeroMQ 消息"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
@@ -9,9 +8,7 @@ translation_key: r3el-zmq-messages
 permalink: /zh-CN/pages/zmq-messages/
 ---
 
-[返回文档目录](/zh-CN/)
-
-# ZMQ 消息
+[返回文档目录]({{ '/zh-CN/' | relative_url }})
 
 R3el 在 `DR3el.CMDB_NETWORK` 解析出的 `backend` 监听端点上，使用每次请求/响应一个 JSON 帧的协议（默认 `tcp://127.0.0.1:42221`）。`ZMQMsg` 定义消息封装，`DZMQ` 定义协议版本与计时参数，`DMessage` 定义应用的发送方、目标、方法和控制响应常量。`MessageHandler` 将请求交给专用处理器。发送方名称只标识消息角色，**不构成身份认证凭据**。
 

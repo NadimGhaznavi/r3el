@@ -172,16 +172,25 @@ class CatalogueDeletionDatabaseTests(unittest.TestCase):
     def test_partial_filesystem_failure_rolls_back_records_and_retry_finishes(self):
         paths = self.movie()
         original = Path.unlink
+        attempts = []
+
         def unlink(path, **kwargs):
-            if str(path) == paths[1]:
-                raise PermissionError('Cannot remove subtitle')
+            # The database does not guarantee which file comes first.
+            attempts.append(path)
+            if len(attempts) == 2:
+                raise PermissionError('Cannot remove second file')
             original(path, **kwargs)
+
         with patch.object(Path, 'unlink', unlink), self.assertRaises(PermissionError):
             self.deletion.run('movie', 42)
-        self.assertFalse(Path(paths[0]).exists())
+        self.assertFalse(attempts[0].exists())
+        self.assertTrue(attempts[1].exists())
         self.assertEqual(len(self.db.query('SELECT * FROM movie_files')), 2)
         self.assertEqual(len(self.db.query('SELECT * FROM watched')), 1)
         self.assertTrue(self.deletion.run('movie', 42))
+        self.assertTrue(all(not Path(path).exists() for path in paths))
+        self.assertEqual(self.db.query('SELECT * FROM movie_files'), [])
+        self.assertEqual(self.db.query('SELECT * FROM watched'), [])
 
     def test_shared_artwork_is_preserved(self):
         paths = self.movie()

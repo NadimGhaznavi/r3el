@@ -1,6 +1,5 @@
 ---
 title: "目录模式"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
@@ -9,11 +8,14 @@ translation_key: r3el-directory-patterns
 permalink: /zh-CN/pages/directory-patterns/
 ---
 
-[返回文档目录](/zh-CN/) · [批次流程](/zh-CN/pages/flowchart/) · [导入与清理](/zh-CN/pages/import-cleanup/)
+[返回文档目录]({{ '/zh-CN/' | relative_url }}) · [批次流程]({{ '/zh-CN/pages/flowchart/' | relative_url }}) · [导入与清理]({{ '/zh-CN/pages/import-cleanup/' | relative_url }})
 
-电视剧模式会优先于下列电影模式检查；详见[电视剧导入](/zh-CN/pages/tv-shows/)。
+电视剧模式会优先于下列电影模式检查；详见[电视剧导入]({{ '/zh-CN/pages/tv-shows/' | relative_url }})。
 
 目录发现阶段在普通文件处理后运行。只有源目录的直接子目录可以作为候选项。每个候选目录通过 `find -ls` 递归扫描，目的目录被排除。参与模式匹配的媒体文件必须**大于 100 MiB**。
+
+<details markdown="1">
+<summary>查看 Mermaid 源码</summary>
 
 ```mermaid
 flowchart TD
@@ -40,6 +42,8 @@ flowchart TD
     Unresolved --> Matching
 ```
 
+</details>
+
 字幕配对在发现阶段、调用识别对话前确定。图中把它画在两条分支之后，因为它们使用同一组规则。双文件电影的部分编号在对应对话完成后指定。
 
 年份可位于文件名主体的开头或结尾（扩展名之前），并支持特定分隔符或括号。两个文件年份相同时按双文件电影处理；只要一个或两个文件没有可识别年份，也走该流程。不同年份则排除双文件模式。
@@ -52,4 +56,4 @@ R3el 按片名和猜测年份查询 TMDB；若模型选择 No year，则不限�
 
 SRT 关联先匹配同一文件夹中的相同主文件名，再尝试扫描目录其他位置的唯一同名文件。如果名称不符，但同一文件夹只有一个视频和一个 SRT，也可以配对。多个字幕指向同一个视频会因重命名后目标冲突而视为歧义。这些字幕标记为 `unresolved_srt`；不让 LLM 判定字幕关联。
 
-媒体格式顺序见[文件命名](/zh-CN/pages/file-naming/)。上述文件大小阈值**仅用于发现**；清理会检查整个源目录树中所有受支持的媒体，无论大小。
+媒体格式顺序见[文件命名]({{ '/zh-CN/pages/file-naming/' | relative_url }})。上述文件大小阈值**仅用于发现**；清理会检查整个源目录树中所有受支持的媒体，无论大小。

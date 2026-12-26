@@ -1,14 +1,14 @@
 ---
 title: TV show imports
-author_profile: true
 layout: single
 lang: en
 locale: en-US
 language_name: English
 translation_key: r3el-tv-shows
+toc: true
 ---
 
-[Documentation index](../index.md) · [Directory patterns](directory-patterns.md) · [Catalogue schema](schema.md)
+[Documentation index]({{ '/' | relative_url }}) · [Directory patterns]({{ '/pages/directory-patterns.html' | relative_url }}) · [Catalogue schema]({{ '/pages/schema.html' | relative_url }})
 
 TV series use the same source and batch controls as movies. Each matching
 top-level directory counts as one batch selection, including all nested seasons.

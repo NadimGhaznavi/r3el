@@ -1,6 +1,9 @@
 # R3el
 
-The information in this project is published on [https://r3el.osoyalce.com](https://r3el.osoyalce.com).
+R3el identifies movies and TV episodes in local folders and builds a searchable
+catalogue with posters, cast lists and episode details from TMDB.
+
+[Project website and documentation](https://r3el.osoyalce.com/)
 
 R3el uses [LlamaSrv](https://llamasrv.osoyalce.com/) to run its local Qwen model.
 Install and manage the model service separately using the

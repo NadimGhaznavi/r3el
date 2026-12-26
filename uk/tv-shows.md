@@ -1,15 +1,15 @@
 ---
 title: "Імпорт серіалів"
-author_profile: true
 layout: single
 lang: uk
 locale: uk
 language_name: Українська
 translation_key: r3el-tv-shows
 permalink: /uk/pages/tv-shows/
+toc: true
 ---
 
-[До змісту документації](/uk/) · [Шаблони каталогів](/uk/pages/directory-patterns/) · [Схема каталогу](/uk/pages/schema/)
+[До змісту документації]({{ '/uk/' | relative_url }}) · [Шаблони каталогів]({{ '/uk/pages/directory-patterns/' | relative_url }}) · [Схема каталогу]({{ '/uk/pages/schema/' | relative_url }})
 
 Для серіалів використовуються ті самі параметри джерела й пакетів, що й для фільмів. Кожен відповідний каталог верхнього рівня займає одне місце в пакеті, включно з усіма вкладеними сезонами. Для виявлення відео повинно бути більшим за 100 MiB.
 

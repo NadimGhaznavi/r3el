@@ -1,11 +1,14 @@
 ---
 title: Changelog
-author_profile: true
+lang: en
+locale: en-US
+language_name: English
+translation_key: r3el-changelog
 layout: single
 permalink: /changelog/
 ---
 
-# Changelog
+[Documentation index]({{ '/' | relative_url }})
 
 All notable changes to this project will be documented in this file.
 
@@ -18,9 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Summary
 
-R3el now tracks development tasks in DevLog and includes updated guidance for
-tracing production failures to their source. Developers can also consult local
-BMForge guides for project work, diagrams and GitHub Pages.
+The documentation now puts setup, catalogue controls and batch processing
+within easy reach in all three languages. Contributors can track work in
+DevLog and consult the BMForge guides offline.
 
 ### Added
 
@@ -31,8 +34,18 @@ BMForge guides for project work, diagrams and GitHub Pages.
 
 ### Changed
 
+- Switch the documentation site to Bear & Moose, add illustrated batch
+  overviews in English, Ukrainian and Simplified Chinese, and restrict
+  manual Pages builds to the main branch.
 - Update the BMForge manager and RCA skill to v0.39.4 so developers can verify
   local files offline and check which project owns a defect before fixing it.
+
+### Fixed
+
+- Make the catalogue rollback test fail on the second removal regardless of
+  database row order and verify that retrying clears the files and records.
+- Check release metadata against the current version and codename so the
+  release test continues to detect unintended file changes after each release.
 
 ## [6.13.0] - 2026-11-07 @ 06:46
 

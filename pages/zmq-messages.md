@@ -1,6 +1,5 @@
 ---
 title: ZeroMQ messages
-author_profile: true
 layout: single
 lang: en
 locale: en-US
@@ -8,9 +7,7 @@ language_name: English
 translation_key: r3el-zmq-messages
 ---
 
-[Documentation index](../index.md)
-
-# ZMQ messages
+[Documentation index]({{ '/' | relative_url }})
 
 R3el uses one JSON frame per request/reply at the resolved `backend` listener from `DR3el.CMDB_NETWORK` (by default
 `tcp://127.0.0.1:42221`). `ZMQMsg` defines the envelope, `DZMQ` defines protocol

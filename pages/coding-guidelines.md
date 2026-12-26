@@ -1,16 +1,16 @@
 ---
 title: Coding Guidelines
-author_profile: true
 layout: single
 lang: en
 locale: en-US
 language_name: English
 translation_key: r3el-coding-guidelines
+toc: true
 ---
 
-[Documentation index](../index.md)
+[Documentation index]({{ '/' | relative_url }})
 
-[Workflow](flowchart.md) · [Persistent workspace](file-states.md) · [Running identification](one-batch-identification.md)
+[Workflow]({{ '/pages/flowchart.html' | relative_url }}) · [Persistent workspace]({{ '/pages/file-states.html' | relative_url }}) · [Running identification]({{ '/pages/one-batch-identification.html' | relative_url }})
 
 R3el should be easy to navigate, understand, and maintain. Each component
 should have a clear responsibility, an obvious home, and a defined interface.
@@ -194,9 +194,9 @@ Apply these processes when relevant:
 - Verify the affected behavior with proportionate checks. Report what was
   verified, existing failures and any verification limits. Keep related
   documentation and installation file lists current when the task affects them.
-- Follow the [DevLog skill](../.agents/skills/bmforge-dl/SKILL.md) for every new or resumed task, including read-only work. Run `dl start` at the repository root before work begins and close completed tasks with a description.
+- Follow the [DevLog skill](https://github.com/NadimGhaznavi/r3el/blob/main/.agents/skills/bmforge-dl/SKILL.md) for every new or resumed task, including read-only work. Run `dl start` at the repository root before work begins and close completed tasks with a description.
 - For production investigations, follow the installed
-  [BMForge RCA skill](../.agents/skills/bmforge-rca/SKILL.md): collect evidence
+  [BMForge RCA skill](https://github.com/NadimGhaznavi/r3el/blob/main/.agents/skills/bmforge-rca/SKILL.md): collect evidence
   read-only from authorized hosts, then reproduce, investigate and fix locally.
 - For authorized deployment work, review affected services, files, configuration
   and data before acting. Preserve operator settings and persistent data, and
