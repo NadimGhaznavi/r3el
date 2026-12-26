@@ -115,12 +115,13 @@ R3el 内部模块由同一系统开发与维护。使用清晰的接口、类型
 
 ## 有选择地使用 BMForge 流程
 
-在有帮助时采用 [BMForge 工程与流程指南](https://github.com/NadimGhaznavi/bmforge/blob/87ba468ffb8377e3013045414b4fb25f789a5519/index.md)。R3el 保留原有架构、编码规范、依赖、分支、安装工具与发布流程。**不要**把它当作全新 BMForge 项目来初始化、安装 greenfield 基线，或为形式上符合规范而重写现有代码。仅阅读规范不代表应用符合它，也不意味着授权迁移。
+在有帮助时采用 [BMForge 工程与流程指南](https://github.com/NadimGhaznavi/bmforge/blob/7873249dd597ea25d3baa3ac00fbdef812eba14a/index.md)。R3el 保留原有架构、编码规范、依赖、分支、安装工具与发布流程。**不要**把它当作全新 BMForge 项目来初始化、安装 greenfield 基线，或为形式上符合规范而重写现有代码。仅阅读规范不代表应用符合它，也不意味着授权迁移。
 
 根据任务需要应用以下流程：
 
 - 实现前明确预期结果和可观察的验收检查。直接要求实现某项功能意味着可以完成该范围，无需逐文件征求批准。重大范围变化、新依赖或架构改变需要额外授权。
 - 用与改动规模相称的检查验证受影响行为。报告完成的验证、既有失败和验证限制。修改涉及安装清单时同步更新相关文档与清单。
+- 每次开始或恢复任务时，即使只需查阅资料，也要遵循 [DevLog 指南](https://github.com/NadimGhaznavi/r3el/blob/dev/.agents/skills/bmforge-dl/SKILL.md)。开始工作前在仓库根目录运行 `dl start`，完成后填写任务描述并关闭任务。
 - 生产故障调查遵循 [BMForge RCA](https://github.com/NadimGhaznavi/r3el/blob/dev/.agents/skills/bmforge-rca/SKILL.md)：仅从授权主机只读采集证据，然后在本地复现、分析并修复。
 - 已授权的部署操作执行前，应审查相关服务、文件、配置和数据，保留用户设置及持久化数据，验证安装行为。继续使用 R3el 自身工具；发布和生产部署是分开的操作。
 - 发布时使用 `scripts/new-release.sh` 和现有分支流程。提交、推送、发布及部署各自需要明确授权；实现权限不自动包含这些动作。
@@ -135,7 +136,7 @@ python3 .agents/bmforge/manage.py check --project .
 
 ## 维护 CHANGELOG.md
 
-每项完成的逻辑变更都遵循 [BMForge 变更日志流程](https://github.com/NadimGhaznavi/bmforge/blob/87ba468ffb8377e3013045414b4fb25f789a5519/pages/changelog-maintenance.md)：
+每项完成的逻辑变更都遵循 [BMForge 变更日志流程](https://github.com/NadimGhaznavi/bmforge/blob/7873249dd597ea25d3baa3ac00fbdef812eba14a/pages/changelog-maintenance.md)：
 
 - 在同一任务中**立即**更新 `CHANGELOG.md`，在宣布完成或提交前写好。小修复、测试、文档、配置、依赖、维护也必须记录，而不仅是功能代码。
 - 将已完成的结果写在唯一的 `## [Unreleased]` 标题下，解释做了什么以及有什么意义。相关文件修改合并为一个简洁条目；不要记录放弃的尝试或尚未完成的计划。

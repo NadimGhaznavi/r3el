@@ -178,7 +178,7 @@ clearly, including when live database integration has not been tested.
 
 ## Use BMForge processes selectively
 
-Use [BMForge's engineering and process guidance](https://github.com/NadimGhaznavi/bmforge/blob/87ba468ffb8377e3013045414b4fb25f789a5519/index.md)
+Use [BMForge's engineering and process guidance](https://github.com/NadimGhaznavi/bmforge/blob/7873249dd597ea25d3baa3ac00fbdef812eba14a/index.md)
 where it helps the requested work. R3el retains its existing architecture,
 coding guidelines, dependencies, branches, installation tooling and release
 workflow. Do not bootstrap R3el as a new project, install the greenfield
@@ -194,6 +194,7 @@ Apply these processes when relevant:
 - Verify the affected behavior with proportionate checks. Report what was
   verified, existing failures and any verification limits. Keep related
   documentation and installation file lists current when the task affects them.
+- Follow the [DevLog skill](../.agents/skills/bmforge-dl/SKILL.md) for every new or resumed task, including read-only work. Run `dl start` at the repository root before work begins and close completed tasks with a description.
 - For production investigations, follow the installed
   [BMForge RCA skill](../.agents/skills/bmforge-rca/SKILL.md): collect evidence
   read-only from authorized hosts, then reproduce, investigate and fix locally.
@@ -218,7 +219,7 @@ updates or install additional skills only when explicitly requested or approved.
 
 ## Update the CHANGELOG.md
 
-Follow [BMForge's changelog maintenance process](https://github.com/NadimGhaznavi/bmforge/blob/87ba468ffb8377e3013045414b4fb25f789a5519/pages/changelog-maintenance.md)
+Follow [BMForge's changelog maintenance process](https://github.com/NadimGhaznavi/bmforge/blob/7873249dd597ea25d3baa3ac00fbdef812eba14a/pages/changelog-maintenance.md)
 for every completed logical change:
 
 - Update `CHANGELOG.md` immediately as part of the same task, before reporting
