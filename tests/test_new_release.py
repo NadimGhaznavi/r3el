@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 import unittest
 
+from r3el.constants.DR3el import DR3el
+
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION_FILE = 'r3el/constants/DR3el.py'
@@ -95,8 +97,13 @@ class NewReleaseTests(unittest.TestCase):
         self.assertIn('R3el release', result.stdout)
         self.assertEqual(self.git('branch', '--show-current'), 'feat/maint-6.8.2')
         self.assertEqual(self.git('status', '--porcelain'), '')
-        expected = self.original_metadata.replace('"6.8.0"', json.dumps(version)).replace(
-            '"Insight"', json.dumps(description, ensure_ascii=False))
+        expected = self.original_metadata.replace(
+            json.dumps(DR3el.VERSION), json.dumps(version)
+        ).replace(
+            json.dumps(DR3el.CMDB_CODENAME, ensure_ascii=False), json.dumps(description, ensure_ascii=False)
+        )
+        self.assertIn(json.dumps(version), expected)
+        self.assertIn(json.dumps(description, ensure_ascii=False), expected)
         self.assertEqual((self.repository / VERSION_FILE).read_text(), expected)
         changelog = (self.repository / 'CHANGELOG.md').read_text()
         self.assertRegex(changelog, r'## \[Unreleased\]\n\n## \[' +

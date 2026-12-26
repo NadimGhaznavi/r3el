@@ -1,15 +1,15 @@
 ---
 title: "电视剧导入"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
 language_name: 简体中文
 translation_key: r3el-tv-shows
 permalink: /zh-CN/pages/tv-shows/
+toc: true
 ---
 
-[返回文档目录](/zh-CN/) · [目录模式](/zh-CN/pages/directory-patterns/) · [媒体目录结构](/zh-CN/pages/schema/)
+[返回文档目录]({{ '/zh-CN/' | relative_url }}) · [目录模式]({{ '/zh-CN/pages/directory-patterns/' | relative_url }}) · [媒体目录结构]({{ '/zh-CN/pages/schema/' | relative_url }})
 
 电视剧使用与电影相同的源目录和批次控件。每个符合条件的顶层目录只占一个批次名额，包含所有嵌套的季。发现阶段的视频必须大于 100 MiB。
 

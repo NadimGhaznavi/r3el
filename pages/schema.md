@@ -1,6 +1,5 @@
 ---
 title: Catalogue Schema
-author_profile: true
 layout: single
 lang: en
 locale: en-US
@@ -8,7 +7,7 @@ language_name: English
 translation_key: r3el-schema
 ---
 
-[Documentation index](../index.md)
+[Documentation index]({{ '/' | relative_url }})
 
 The catalogue stores one movie per TMDB ID and keeps its local files separate
 from the temporary batch workspace. A single search result or a successful
@@ -47,7 +46,7 @@ paths; `movie_artwork.path` stores the downloaded local files.
 
 The destination comes from the batch definition, without adding a fixed root
 or an extra `movies` component. Under it, the movie directory is `Title (Year)`
-and the video is `Title (Year).ext`, following [the naming rules](file-naming.md).
+and the video is `Title (Year).ext`, following [the naming rules]({{ '/pages/file-naming.html' | relative_url }}).
 The title and year come from the selected TMDB movie; a missing release date
 requires attention rather than inventing a year. Artwork uses names such as
 `poster-<TMDB-image-name>.jpg` and `backdrop-<TMDB-image-name>.jpg`.
@@ -91,7 +90,7 @@ tv_episode_credits tables. They share people and credit_roles with movies.
 Season numbers are unique within a series; episode numbers are unique within a
 season. Season zero supports specials. Episode file paths use the same SHA-256
 path keys as movie files. Catalogue and attachment import checkpoints commit in
-one transaction before source names are removed. See [TV show imports](tv-shows.md).
+one transaction before source names are removed. See [TV show imports]({{ '/pages/tv-shows.html' | relative_url }}).
 
 Workspace items carry media_type; attachments carry season_number,
 episode_number and import_result. Batches persist tv_destination_directory,

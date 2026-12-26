@@ -1,6 +1,5 @@
 ---
 title: "媒体目录数据库结构"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
@@ -9,7 +8,7 @@ translation_key: r3el-schema
 permalink: /zh-CN/pages/schema/
 ---
 
-[返回文档目录](/zh-CN/)
+[返回文档目录]({{ '/zh-CN/' | relative_url }})
 
 每个 TMDB ID 对应一个电影记录，正式媒体目录与临时批次工作区分开存储。单个搜索结果或成功的多候选选择将触发完整 TMDB 详情获取和保存。含糊不清、跳过或失败的匹配不会创建媒体目录记录。
 
@@ -32,7 +31,7 @@ permalink: /zh-CN/pages/schema/
 
 文件路径采用 SHA-256 键，支持长且大小写敏感的路径，无需截断唯一索引。重新处理同一路径会更新电影关联，不同路径可以关联同一电影。文件关联不依赖工作区行，清理工作区后仍存在。`movie_files.path` 是最终视频路径；`movies.poster_path` 和 `movies.backdrop_path` 保留 TMDB 远程路径；`movie_artwork.path` 保存已下载的本地图片路径。
 
-目的目录来自批次定义，不额外添加固定根目录或 `movies` 部分。电影目录名为 `Title (Year)`，视频为 `Title (Year).ext`，详见[命名规则](/zh-CN/pages/file-naming/)。片名及年份取自 TMDB；缺失上映日期时必须提示处理，而不是虚构年份。图片名可为 `poster-<TMDB-image-name>.jpg` 或 `backdrop-<TMDB-image-name>.jpg`。
+目的目录来自批次定义，不额外添加固定根目录或 `movies` 部分。电影目录名为 `Title (Year)`，视频为 `Title (Year).ext`，详见[命名规则]({{ '/zh-CN/pages/file-naming/' | relative_url }})。片名及年份取自 TMDB；缺失上映日期时必须提示处理，而不是虚构年份。图片名可为 `poster-<TMDB-image-name>.jpg` 或 `backdrop-<TMDB-image-name>.jpg`。
 
 源与目的目录必须处于**同一文件系统**。移动准备阶段创建硬链接，不复制或哈希媒体字节。数据库事务提交后才移除源文件名；同一事务也更新工作区中的目标路径。另一个完成检查点允许在提交或源文件移除后重试，而无须重新下载元数据。隐藏的 `.r3el-<file-id>.video` 链接标识未完成的准备，移动后会移除；`.tmdb-id` 标识目录所属电影。无关目标文件或电影身份冲突会引发可见错误，绝不覆盖。下载或数据库写入失败会保留源文件；已准备的硬链接和图片可能留待重试。
 
@@ -48,6 +47,6 @@ permalink: /zh-CN/pages/schema/
 
 电视剧使用 `tv_series`、`tv_seasons`、`tv_episodes` 和 `tv_episode_files`，另有 `tv_artwork`、`tv_series_genres`、`tmdb_tv_genres`、`tv_series_credits` 与 `tv_episode_credits`。人物表 `people` 和 `credit_roles` 与电影共享。
 
-一个系列内季号唯一，一季内集号唯一；第 0 季表示特别篇。剧集文件路径使用与电影相同的 SHA-256 键。目录和附件导入检查点会在源文件名移除前一起提交。参见[电视剧导入](/zh-CN/pages/tv-shows/)。
+一个系列内季号唯一，一季内集号唯一；第 0 季表示特别篇。剧集文件路径使用与电影相同的 SHA-256 键。目录和附件导入检查点会在源文件名移除前一起提交。参见[电视剧导入]({{ '/zh-CN/pages/tv-shows/' | relative_url }})。
 
 工作区条目保存 `media_type`；附件保存 `season_number`、`episode_number` 和 `import_result`。批次保存 `tv_destination_directory`，即与电影目的目录同级的 `tv` 目录。已保存的电视剧匹配包含 `episodes_mapped` 标志，只有在单独的映射对话完成并提交集号分配后才设置；仅识别剧名不设置此标志。

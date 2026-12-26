@@ -1,6 +1,5 @@
 ---
 title: CMDB declarations and runtime configuration
-author_profile: true
 layout: single
 lang: en
 locale: en-US
@@ -8,7 +7,7 @@ language_name: English
 translation_key: r3el-configuration
 ---
 
-[Documentation index](../index.md)
+[Documentation index]({{ '/' | relative_url }})
 
 R3el declares inventory metadata as literals in `r3el/constants/DR3el.py`.
 CMDB reads this file without executing it. Register the application as `R3el`
@@ -49,7 +48,7 @@ R3el appends `/v1/chat/completions`; omit that path and `/v1` from the base URL.
 Install and upgrade preserve this file, including any old endpoint override.
 After editing it, restart the affected R3el services when batch work can stop.
 For a source checkout, export `R3EL_LLM_URL` or pass `--llm-url` to the batch
-server. See [model setup and migration](one-batch-identification.md#llamasrv-model-service)
+server. See [model setup and migration]({{ '/pages/one-batch-identification.html' | relative_url }}#llamasrv-model-service)
 for LlamaSrv readiness and tool-calling requirements.
 
 ## Production listener overrides

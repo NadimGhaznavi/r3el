@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1536 1024" xml:lang="en">
+  <title>How a batch reaches the catalogue</title>
+  <desc>Control sends a batch to the identification server. It uses LlamaSrv and TMDB to identify titles, moves the media and saves the catalogue in MariaDB. Control reads the catalogue.</desc>
+  <g id="control" text-anchor="middle">
+    <rect class="internal" x="45" y="205" width="380" height="204" rx="26"/>
+    <use xlink:href="#code" x="203" y="228" width="64" height="64"/>
+    <text x="235" y="335">Control server</text>
+    <text class="note" x="235" y="377">Web interface</text>
+  </g>
+  <g id="batch" text-anchor="middle">
+    <rect class="internal" x="578" y="205" width="380" height="204" rx="26"/>
+    <use xlink:href="#server" x="736" y="228" width="64" height="64"/>
+    <text x="768" y="335">Batch server</text>
+    <text class="note" x="768" y="377">Identification and import</text>
+  </g>
+  <g id="model" text-anchor="middle">
+    <rect class="external" x="1111" y="205" width="380" height="204" rx="26"/>
+    <use xlink:href="#agent" x="1269" y="228" width="64" height="64"/>
+    <text x="1301" y="335">LlamaSrv</text>
+    <text class="note" x="1301" y="377">Local Qwen model</text>
+  </g>
+  <g id="database" text-anchor="middle">
+    <rect class="external" x="45" y="588" width="380" height="204" rx="26"/>
+    <use xlink:href="#server" x="203" y="611" width="64" height="64"/>
+    <text x="235" y="718">MariaDB</text>
+    <text class="note" x="235" y="760">Catalogue</text>
+  </g>
+  <g id="media" text-anchor="middle">
+    <rect class="external" x="578" y="588" width="380" height="204" rx="26"/>
+    <use xlink:href="#book" x="736" y="611" width="64" height="64"/>
+    <text x="768" y="718">Media files</text>
+    <text class="note" x="768" y="760">Video and subtitles</text>
+  </g>
+  <g id="metadata" text-anchor="middle">
+    <rect class="external" x="1111" y="588" width="380" height="204" rx="26"/>
+    <use xlink:href="#message" x="1269" y="611" width="64" height="64"/>
+    <text x="1301" y="718">TMDB</text>
+    <text class="note" x="1301" y="760">Metadata and artwork</text>
+  </g>
+  <g id="requests" text-anchor="middle">
+    <path class="link" d="M430 307H570"/>
+    <text class="label" x="501" y="282">ZeroMQ</text>
+    <path class="link" d="M963 307H1103"/>
+    <text class="label" x="1035" y="282">HTTP</text>
+    <path class="link" d="M150 414V580"/>
+    <text class="label" x="241" y="511">Read</text>
+    <path class="link" d="M641 414V471Q641 495 617 495H400Q376 495 376 519V580"/>
+    <text class="label" x="508" y="475">Save</text>
+    <path class="link" d="M768 414V580"/>
+    <text class="label" x="883" y="553">Move</text>
+    <path class="link" d="M895 414V471Q895 495 919 495H1277Q1301 495 1301 519V580"/>
+    <text class="label" x="1098" y="475">HTTPS</text>
+  </g>
+</svg>

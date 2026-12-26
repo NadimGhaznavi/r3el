@@ -1,17 +1,15 @@
 ---
 title: "持久化工作区"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
 language_name: 简体中文
 translation_key: r3el-file-states
 permalink: /zh-CN/pages/file-states/
+toc: true
 ---
 
-[返回文档目录](/zh-CN/)
-
-# 持久化工作区
+[返回文档目录]({{ '/zh-CN/' | relative_url }})
 
 `MediaFileBatch` 管理当前批次；`MediaFile` 保存每个文件的当前工作数据。它们存储在 `media_file_batches` 和 `media_files` 中，因此处理可以跨服务重启恢复。
 
@@ -48,7 +46,7 @@ Control 页面不再显示 Action 下拉框，但保存的字段仍是流程协�
 
 匹配流程保存媒体目录元数据并导入文件。`catalogue_saved` 和 `file_moved` 检查点将数据库提交与文件移动分开。界面使用 **Imported** 替换 Identified 标签，但内部识别状态仍是 `identified`。通过匹配结果和 Current Task 查看导入错误或尚未完成的工作。
 
-目录行包含双文件识别所需的 `find_ls`；目录中的单部电影携带 `source_directory`，文件名缺少年份时也携带 `find_ls`。这样可以在重启后保留年份判断上下文。附件保存视频/SRT 关联和部分编号。有歧义的字幕被标为 `unresolved_srt`，留在源目录。参见[目录模式](/zh-CN/pages/directory-patterns/)和[导入与清理](/zh-CN/pages/import-cleanup/)。
+目录行包含双文件识别所需的 `find_ls`；目录中的单部电影携带 `source_directory`，文件名缺少年份时也携带 `find_ls`。这样可以在重启后保留年份判断上下文。附件保存视频/SRT 关联和部分编号。有歧义的字幕被标为 `unresolved_srt`，留在源目录。参见[目录模式]({{ '/zh-CN/pages/directory-patterns/' | relative_url }})和[导入与清理]({{ '/zh-CN/pages/import-cleanup/' | relative_url }})。
 
 ## MediaFileBatch
 
@@ -79,4 +77,4 @@ Control 页面不再显示 Action 下拉框，但保存的字段仍是流程协�
 
 `batch_completed` 对 `MediaFile` 计数：`count` 为总数，`unresolved_llm` 和 `unresolved_hidden_file` 分别统计对应状态，包括零值。批次生命周期事件与文件状态分开。
 
-参见[单批次识别](/zh-CN/pages/one-batch-identification/)。
+参见[单批次识别]({{ '/zh-CN/pages/one-batch-identification/' | relative_url }})。
