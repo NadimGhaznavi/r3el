@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.14.0] - 2026-12-26 @ 09:22
+
 ### Summary
 
 The documentation now puts setup, catalogue controls and batch processing
