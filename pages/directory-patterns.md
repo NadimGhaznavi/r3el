@@ -1,6 +1,5 @@
 ---
 title: Directory patterns
-author_profile: true
 layout: single
 lang: en
 locale: en-US
@@ -8,14 +7,17 @@ language_name: English
 translation_key: r3el-directory-patterns
 ---
 
-[Documentation index](../index.md) · [Batch overview](flowchart.md) · [Import and cleanup](import-cleanup.md)
+[Documentation index]({{ '/' | relative_url }}) · [Batch overview]({{ '/pages/flowchart.html' | relative_url }}) · [Import and cleanup]({{ '/pages/import-cleanup.html' | relative_url }})
 
-TV patterns are checked before the movie patterns below; see [TV show imports](tv-shows.md).
+TV patterns are checked before the movie patterns below; see [TV show imports]({{ '/pages/tv-shows.html' | relative_url }}).
 
 Directory discovery runs after ordinary files. Only immediate child directories
 of the source are candidates. Each candidate is scanned recursively using
 `find -ls`; the destination is excluded. Supported media must be **larger than
 100 MiB** to qualify for pattern matching.
+
+<details markdown="1">
+<summary>View Mermaid source</summary>
 
 ```mermaid
 flowchart TD
@@ -41,6 +43,8 @@ flowchart TD
     Keep --> Matching["Continue to TMDB matching and import"]
     Unresolved --> Matching
 ```
+
+</details>
 
 Subtitle associations are established during discovery, before the dialogues;
 the diagram groups them below both pattern branches because both use the same
@@ -77,6 +81,6 @@ SRT alone in the same folder can be paired. Multiple subtitles targeting the sam
 video are ambiguous because their renamed destinations would collide.
 Ambiguous associations become `unresolved_srt`; no LLM subtitle matching is used.
 
-The media format preference order is documented in [File naming](file-naming.md).
+The media format preference order is documented in [File naming]({{ '/pages/file-naming.html' | relative_url }}).
 The size filter above is for discovery only; cleanup checks **all** supported
 media, regardless of size, throughout the source tree.

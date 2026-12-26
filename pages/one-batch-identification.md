@@ -1,16 +1,14 @@
 ---
 title: Identification server
-author_profile: true
 layout: single
 lang: en
 locale: en-US
 language_name: English
 translation_key: r3el-one-batch-identification
+toc: true
 ---
 
-[Documentation index](../index.md)
-
-# Identification server
+[Documentation index]({{ '/' | relative_url }})
 
 The normal server keeps its MCP/ZeroMQ listener available until stopped.
 It resumes interrupted work on startup when a model URL is configured, while
@@ -19,8 +17,8 @@ completed or explicitly stopped batches remain idle.
 **New Batch** sends source, destination and batch size to the server. It runs
 identification, TMDB matching, candidate selection, catalogue saving and media
 moves automatically. Ordinary files are processed in groups of up to 10, followed
-by matched directory items. See the [batch overview](flowchart.md) and
-[directory patterns](directory-patterns.md).
+by matched directory items. See the [batch overview]({{ '/pages/flowchart.html' | relative_url }}) and
+[directory patterns]({{ '/pages/directory-patterns.html' | relative_url }}).
 
 The explicit --run-batch diagnostic workflow selects regular files directly
 inside the source, excludes subdirectories and symbolic links, identifies
@@ -62,7 +60,7 @@ as `focus` retain their wording.
 
 ## Results and logging
 
-See [Persistent workspace](file-states.md) for states and batch-summary counters.
+See [Persistent workspace]({{ '/pages/file-states.html' | relative_url }}) for states and batch-summary counters.
 
 Hidden filenames (names beginning with `.`) are flagged as
 `unresolved_hidden_file` with zero attempts and are never sent to the LLM.
@@ -155,7 +153,7 @@ curl -fsS http://127.0.0.1:51001/health
 
 Wait for HTTP 200 before starting R3el's batch server. For another model host
 or inference port, set `R3EL_LLM_URL` in `/etc/r3el/server.env` as described in
-[model connection configuration](configuration.md#model-connection).
+[model connection configuration]({{ '/pages/configuration.html' | relative_url }}#model-connection).
 
 Keep LlamaSrv's `llama.jinja` setting enabled (the default), which passes
 `--jinja` to llama-server. The Qwen model needs a tool-capable chat template;

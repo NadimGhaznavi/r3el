@@ -1,6 +1,5 @@
 ---
 title: Runtime behaviour
-author_profile: true
 layout: single
 lang: en
 locale: en-US
@@ -8,9 +7,7 @@ language_name: English
 translation_key: r3el-runtime-behaviour
 ---
 
-[Documentation index](../index.md)
-
-# Runtime behaviour
+[Documentation index]({{ '/' | relative_url }})
 
 Normal service startup resumes interrupted processing when configured with a
 model URL. An empty workspace, a completed batch, or an explicit stop request
@@ -36,6 +33,6 @@ button.
 The explicit `--run-batch` diagnostic mode runs identification without the normal
 automatic matching/import pipeline.
 
-See the [batch overview](flowchart.md),
-[directory patterns](directory-patterns.md), [import and cleanup](import-cleanup.md),
-and [persistent workspace](file-states.md).
+See the [batch overview]({{ '/pages/flowchart.html' | relative_url }}),
+[directory patterns]({{ '/pages/directory-patterns.html' | relative_url }}), [import and cleanup]({{ '/pages/import-cleanup.html' | relative_url }}),
+and [persistent workspace]({{ '/pages/file-states.html' | relative_url }}).

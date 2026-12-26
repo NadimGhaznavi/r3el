@@ -1,6 +1,5 @@
 ---
 title: Import and source cleanup
-author_profile: true
 layout: single
 lang: en
 locale: en-US
@@ -8,10 +7,13 @@ language_name: English
 translation_key: r3el-import-cleanup
 ---
 
-[Documentation index](../index.md) · [Batch overview](flowchart.md) · [Directory patterns](directory-patterns.md)
+[Documentation index]({{ '/' | relative_url }}) · [Batch overview]({{ '/pages/flowchart.html' | relative_url }}) · [Directory patterns]({{ '/pages/directory-patterns.html' | relative_url }})
 
 One TMDB match, an accepted LLM selection, or a manual TMDB ID identifies the
 movie to import. Its TMDB title and release year determine the destination names.
+
+<details markdown="1">
+<summary>View Mermaid source</summary>
 
 ```mermaid
 flowchart TD
@@ -38,6 +40,8 @@ flowchart TD
     Delete --> Done
 ```
 
+</details>
+
 Moves use hard links and unlink operations within one filesystem. **Media bytes
 are neither copied nor read back for verification.** Sources remain until the
 catalogue transaction commits. Inode checks use filesystem metadata, not content
@@ -45,7 +49,7 @@ checksums. A different-filesystem destination fails rather than silently copying
 
 SRTs move alongside their associated videos and receive the same stem. Two-part
 movies use `Title (Year) Part 1.ext` and `Title (Year) Part 2.ext`; paired
-subtitles use the corresponding `.srt` names. See [File naming](file-naming.md).
+subtitles use the corresponding `.srt` names. See [File naming]({{ '/pages/file-naming.html' | relative_url }}).
 
 Directory cleanup checks recursively, including subdirectories of any depth.
 Remaining videos of any supported size, unresolved SRTs, and linked subdirectories
@@ -58,5 +62,5 @@ catalogue errors preserve sources until the commit/removal boundary and record a
 error for review. Format-preference deletion is distinct from an exact-path
 collision: the latter requires **Replace Local Media**.
 
-See [Catalogue schema](schema.md) for transactions and stored paths and
-[Control and Event Log](control-server.md) for monitoring.
+See [Catalogue schema]({{ '/pages/schema.html' | relative_url }}) for transactions and stored paths and
+[Control and Event Log]({{ '/pages/control-server.html' | relative_url }}) for monitoring.

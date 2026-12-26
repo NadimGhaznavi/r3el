@@ -1,6 +1,5 @@
 ---
 title: "运行时行为"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
@@ -9,9 +8,7 @@ translation_key: r3el-runtime-behaviour
 permalink: /zh-CN/pages/runtime-behaviour/
 ---
 
-[返回文档目录](/zh-CN/)
-
-# 运行时行为
+[返回文档目录]({{ '/zh-CN/' | relative_url }})
 
 正常启动服务时，如果已配置模型 URL，就会恢复中断的处理。工作区为空、批次已完成或用户明确要求停止时，服务保持空闲。仅打开 Control 页面**不会**创建新批次。
 
@@ -23,4 +20,4 @@ TMDB 结果选择、目录保存、媒体和 SRT 字幕移动、重复文件处�
 
 显式诊断模式 `--run-batch` 只运行识别，不执行正常的自动匹配与导入流程。
 
-另请参阅[批次流程图](/zh-CN/pages/flowchart/)、[目录模式](/zh-CN/pages/directory-patterns/)、[导入及清理](/zh-CN/pages/import-cleanup/)和[持久化工作区](/zh-CN/pages/file-states/)。
+另请参阅[批次流程图]({{ '/zh-CN/pages/flowchart/' | relative_url }})、[目录模式]({{ '/zh-CN/pages/directory-patterns/' | relative_url }})、[导入及清理]({{ '/zh-CN/pages/import-cleanup/' | relative_url }})和[持久化工作区]({{ '/zh-CN/pages/file-states/' | relative_url }})。

@@ -1,16 +1,14 @@
 ---
 title: Persistent workspace
-author_profile: true
 layout: single
 lang: en
 locale: en-US
 language_name: English
 translation_key: r3el-file-states
+toc: true
 ---
 
-[Documentation index](../index.md)
-
-# Persistent workspace
+[Documentation index]({{ '/' | relative_url }})
 
 `MediaFileBatch` owns the active batch; `MediaFile` holds each file's current
 working data. They persist in `media_file_batches` and `media_files` so
@@ -69,8 +67,8 @@ movies carry source_directory, plus find_ls when their filename lacks a year.
 That listing preserves the missing-year conversation context across restarts.
 Attachments retain video/SRT pairing
 and part numbers. Ambiguous subtitles carry unresolved_srt issues and remain at
-the source. See [directory patterns](directory-patterns.md) and
-[import and cleanup](import-cleanup.md).
+the source. See [directory patterns]({{ '/pages/directory-patterns.html' | relative_url }}) and
+[import and cleanup]({{ '/pages/import-cleanup.html' | relative_url }}).
 
 ## MediaFileBatch
 
@@ -114,4 +112,4 @@ directory is saved with the batch and used for importing matched movies.
 `unresolved_llm` and `unresolved_hidden_file` count those states, including zero.
 Batch lifecycle events are separate from file states.
 
-See [One-batch identification](one-batch-identification.md) for operation.
+See [One-batch identification]({{ '/pages/one-batch-identification.html' | relative_url }}) for operation.

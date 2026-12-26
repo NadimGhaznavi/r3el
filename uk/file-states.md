@@ -1,17 +1,15 @@
 ---
 title: "Постійна робоча область"
-author_profile: true
 layout: single
 lang: uk
 locale: uk
 language_name: Українська
 translation_key: r3el-file-states
 permalink: /uk/pages/file-states/
+toc: true
 ---
 
-[До змісту документації](/uk/)
-
-# Постійна робоча область
+[До змісту документації]({{ '/uk/' | relative_url }})
 
 `MediaFileBatch` керує активним пакетом, а `MediaFile` зберігає поточні робочі дані кожного файлу. Об'єкти зберігаються в таблицях `media_file_batches` і `media_files`, тому обробка витримує перезапуск.
 
@@ -48,7 +46,7 @@ permalink: /uk/pages/file-states/
 
 Зіставлення зберігає метадані каталогу та імпортує файли. Контрольні точки `catalogue_saved` і `file_moved` відділяють фіксацію бази даних від завершення файлових операцій. В інтерфейсі замість Identified з'являється **Imported**; внутрішній стан залишається `identified`. Перевіряйте результати зіставлення та Current Task щодо помилок імпорту й незавершеної роботи.
 
-Рядки каталогів містять `find_ls` для діалогу про дві частини. Окремі фільми містять `source_directory`, а за відсутності року у файлі — також `find_ls`. Це зберігає контекст розмови після перезапуску. Вкладення зберігають пари відео/SRT і номери частин. Неоднозначні SRT отримують `unresolved_srt` та залишаються в джерелі. Дивіться [шаблони каталогів](/uk/pages/directory-patterns/) та [імпорт](/uk/pages/import-cleanup/).
+Рядки каталогів містять `find_ls` для діалогу про дві частини. Окремі фільми містять `source_directory`, а за відсутності року у файлі — також `find_ls`. Це зберігає контекст розмови після перезапуску. Вкладення зберігають пари відео/SRT і номери частин. Неоднозначні SRT отримують `unresolved_srt` та залишаються в джерелі. Дивіться [шаблони каталогів]({{ '/uk/pages/directory-patterns/' | relative_url }}) та [імпорт]({{ '/uk/pages/import-cleanup/' | relative_url }}).
 
 ## MediaFileBatch
 
@@ -79,4 +77,4 @@ permalink: /uk/pages/file-states/
 
 `batch_completed` підраховує `MediaFile`: `count` — загальна кількість, а `unresolved_llm` і `unresolved_hidden_file` — кількість відповідних станів, навіть якщо нуль. Події життєвого циклу пакета не є станами файлів.
 
-Дивіться [ідентифікацію одного пакета](/uk/pages/one-batch-identification/).
+Дивіться [ідентифікацію одного пакета]({{ '/uk/pages/one-batch-identification/' | relative_url }}).

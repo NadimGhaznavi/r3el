@@ -1,6 +1,5 @@
 ---
 title: "CMDB 声明与运行时配置"
-author_profile: true
 layout: single
 lang: zh-CN
 locale: zh-CN
@@ -9,7 +8,7 @@ translation_key: r3el-configuration
 permalink: /zh-CN/pages/configuration/
 ---
 
-[返回文档目录](/zh-CN/)
+[返回文档目录]({{ '/zh-CN/' | relative_url }})
 
 R3el 在 `r3el/constants/DR3el.py` 中以字面量声明资产清单元数据。CMDB 读取该文件但不执行它。将应用登记为 `R3el`，重新扫描生产安装目录，即可发现版本及同机 MariaDB 目录。CMDB 尚未采集网络声明，但这些声明已描述默认监听器，并决定 R3el 的运行时默认值。
 
@@ -38,7 +37,7 @@ R3EL_LLM_URL=http://MODEL_HOST:51001
 R3el 会追加 `/v1/chat/completions`，基础 URL 中不要包含该路径或 `/v1`。
 安装和升级会保留此文件，包括旧的地址覆盖值。编辑后，请在可以停止批处理时重启相关 R3el 服务。
 从源代码运行时，导出 `R3EL_LLM_URL` 或向批处理服务器传入 `--llm-url`。
-有关 LlamaSrv 就绪状态和工具调用要求，参见[模型设置与迁移](/zh-CN/pages/one-batch-identification/)。
+有关 LlamaSrv 就绪状态和工具调用要求，参见[模型设置与迁移]({{ '/zh-CN/pages/one-batch-identification/' | relative_url }})。
 
 ## 生产环境监听器覆盖设置
 

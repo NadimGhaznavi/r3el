@@ -1,16 +1,14 @@
 ---
 title: Control, Catalogue, and Event Log
-author_profile: true
 layout: single
 lang: en
 locale: en-US
 language_name: English
 translation_key: r3el-control-server
+toc: true
 ---
 
-[Documentation index](../index.md)
-
-# R3el Control
+[Documentation index]({{ '/' | relative_url }})
 
 When processing stops with no matches or unresolved multiple matches, the **Action** column
 offers a text field and **TMDB ID** button on those rows. Enter a positive movie
@@ -153,7 +151,7 @@ Invalid replies and connection failures leave the result Ambiguous and can be re
 without repeating the TMDB search. Selection uses the downloaded first page.
 The control service uses `R3EL_LLM_URL` from `/etc/r3el/server.env`, defaulting to
 LlamaSrv's local inference endpoint at `http://127.0.0.1:51001`
-([model connection](configuration.md#model-connection)). Missing metadata has
+([model connection]({{ '/pages/configuration.html' | relative_url }}#model-connection)). Missing metadata has
 explicit placeholders. The layout stacks on small screens. Saved JSON remains
 available in a collapsed details section. When only the first page of a larger
 result set is downloaded, the page states how many results are shown. Opening or refreshing
@@ -226,13 +224,13 @@ A timeout is an uncertain outcome and is never retried automatically.
 
 `POST /batches` handles the form. Successful submissions redirect to a GET page
 so refreshing it does not resubmit work. Both services accept `--zmq-endpoint`
-when using a nondefault endpoint. See [ZMQ messages](zmq-messages.md).
+when using a nondefault endpoint. See [ZMQ messages]({{ '/pages/zmq-messages.html' | relative_url }}).
 
 Install and upgrade copy the Python modules and templates, initialize the
 event and workspace schemas, then enable and start the control service. Open
 `http://<server>:42220/`. It listens on all interfaces by default, using
 the `http` entry in `DR3el.CMDB_NETWORK` and any production JSON override
-([configuration](configuration.md)). The separate batch service remains stopped and disabled until
+([configuration]({{ '/pages/configuration.html' | relative_url }})). The separate batch service remains stopped and disabled until
 explicitly started. Uninstall removes both R3el units and preserves the
 independently managed [LlamaSrv](https://llamasrv.osoyalce.com/) model service.
 
@@ -337,7 +335,7 @@ or `scripts/services.sh stop` from the checkout or installation directory.
 The helper uses sudo when needed. Startup runs control, then the R3el batch
 server. Shutdown reverses that order. LlamaSrv is managed separately; this script
 does not start or stop it. A failed command stops the script and returns an error.
-The server starts idle with its MCP/ZeroMQ listener; see [Running identification](one-batch-identification.md).
+The server starts idle with its MCP/ZeroMQ listener; see [Running identification]({{ '/pages/one-batch-identification.html' | relative_url }}).
 
 With dependencies installed, the event schema initialized, and `DB_HOST`,
 `DB_USER`, `DB_PASSWORD`, and `DB_NAME` in the environment:
