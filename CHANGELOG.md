@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.15.0] - 2026-12-27 @ 08:11
+
 ### Summary
 
 You can now scan and import one incoming batch from the command line.
