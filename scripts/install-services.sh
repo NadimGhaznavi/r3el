@@ -47,6 +47,7 @@ chgrp -R r3el "$install_dir/.venv"
 chmod -R g+rX "$install_dir/.venv"
 # Deploy the modules and presentation assets used by both R3el services.
 modules=(
+    cli/NewBatch.py
     server/R3elServer.py
     server/ControlServer.py server/EventPages.py
     server/ReplyReasoning.py
@@ -131,6 +132,7 @@ install -m 644 -- "$checkout_dir/requirements.txt" "$install_dir/requirements.tx
 install -m 644 -- "$checkout_dir/requirements-cli.txt" "$install_dir/requirements-cli.txt"
 install -D -m 755 -- "$checkout_dir/scripts/services.sh" "$install_dir/scripts/services.sh"
 install -D -m 755 -- "$checkout_dir/scripts/query-tmdb.py" "$install_dir/scripts/query-tmdb.py"
+install -D -m 755 -- "$checkout_dir/scripts/new-batch" "$install_dir/bin/new-batch"
 
 # Read credentials as data and initialize the schema explicitly before any batch is started.
 "$install_dir/.venv/bin/python" - "$install_dir" <<'PYSCHEMA'

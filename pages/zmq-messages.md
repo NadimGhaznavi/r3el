@@ -31,11 +31,11 @@ Sender names identify message roles; they are not authentication credentials.
 }
 ```
 
-`BatchControl` sends this message. `BatchControlHandler` uses `BatchConfiguration`
-to validate exactly these parameters: absolute directory paths and an integer
-batch size from `DR3el.BATCH_SIZES` (5, 10, 20, 50, or 100). The input directory must be readable
-by the R3el service when processing starts. The output directory is retained for
-future file operations; identification does not write there.
+The CLI and Control page use `BatchControl` to send this message.
+`BatchControlHandler` uses `BatchConfiguration` to require exactly two absolute
+directory paths and an integer batch size from 1 through `DR3el.MAX_BATCH_SIZE`.
+The server must be able to read the input directory and move imported media
+to the output directory.
 
 The reply has sender `r3el`, target `r3el-control`, and method `new_batch`.
 Its payload is one of:
@@ -54,11 +54,9 @@ resources. The listener thread remains free for tool submissions. Completion
 returns the processor to idle. Expected filesystem, HTTP, and database connection
 failures are logged and also release it; programming errors propagate.
 
-The workspace is assumed empty. No replacement or cleanup is implemented, and a
-retained workspace is never silently reused or overwritten by New Batch. Such a
-request fails during execution and is reported in the server journal.
-There is no automatic retry: a lost acceptance reply does not prove the batch
-wasn't started. The event log records batch/item outcomes.
+New Batch can replace a finished workspace. An active batch prevents replacement.
+After a timeout, check the event log before trying again. The server may have
+accepted the request even if its reply was lost.
 
 ## Identification submission
 

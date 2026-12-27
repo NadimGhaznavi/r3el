@@ -19,6 +19,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Summary
+
+You can now scan and import one incoming batch from the command line.
+
+### Added
+
+- Run `scripts/new-batch` from a checkout or `bin/new-batch` after a service
+  or CLI installation. It uses the same server workflow as **New Batch**,
+  accepts directory and size overrides, and reports busy or uncertain results
+  without retrying.
+
 ## [6.14.0] - 2026-12-26 @ 09:22
 
 ### Summary

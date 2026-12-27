@@ -17,6 +17,25 @@ toc: true
 
 显式 `--run-batch` 诊断流程只选取源目录下的普通文件，排除子目录和符号链接，识别文件名并退出。它可以重新载入保留的工作区，跳过已保存结果。仅识别并不会修改源文件；此诊断路径不运行正常的自动导入流程。
 
+## 从命令行启动批次
+
+配置模型 URL 并启动 `r3el-server.service` 后，可在已设置虚拟环境的源码根目录运行
+`scripts/new-batch`。安装或升级服务，或运行 `scripts/install-cli.sh` 后，也可在 `bin` 目录下运行该命令。
+
+```sh
+/opt/prod/r3el/bin/new-batch
+/opt/prod/r3el/bin/new-batch --input-directory /srv/incoming --output-directory /srv/movies --batch-size 20
+```
+
+默认输入目录为 `/exports/disk1/archive/film`，目标目录为
+`/exports/disk1/archive/media/movies`，批次大小为 10。请使用服务器上的绝对路径。
+可通过 `--zmq-endpoint` 指定其他后端地址。命令直接向批次服务器发送一次 **New Batch**
+请求。处理时可能替换已完成批次的工作区并移动文件。
+
+退出码 0 表示服务器已接受请求。可在 **Control** 或 **Event log** 查看处理进度。
+退出码 2 表示参数无效，1 表示服务器繁忙、请求被拒绝、配置错误或未能确认请求。
+服务器繁忙时不会将请求排队。若超时，请先检查进度再决定是否重试。
+
 ## 组件
 
 工作流类位于 `r3el/app`，提示位于 `r3el/app/prompts`，MCP 工具位于 `r3el/app/tools`。stdio MCP 入口：`python -m r3el.app.tools`。
