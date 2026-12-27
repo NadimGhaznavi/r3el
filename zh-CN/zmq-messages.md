@@ -28,7 +28,7 @@ R3el 在 `DR3el.CMDB_NETWORK` 解析出的 `backend` 监听端点上，使用每
 }
 ```
 
-`BatchControl` 发送该消息。`BatchControlHandler` 通过 `BatchConfiguration` 只验证这些参数：绝对目录路径、以及来自 `DR3el.BATCH_SIZES` 的整数批次大小（5、10、20、50 或 100）。处理开始时，R3el 服务必须能够读取输入目录。输出目录保留供后续文件操作使用，识别阶段不向其写入数据。
+命令行和 Control 页面均通过 `BatchControl` 发送此消息。`BatchControlHandler` 使用 `BatchConfiguration` 验证两个绝对目录路径和 1 到 `DR3el.MAX_BATCH_SIZE` 之间的整数批次大小。服务器需要能够读取输入目录并将导入的媒体文件移动到目标目录。
 
 响应的发送方为 `r3el`，目标为 `r3el-control`，方法为 `new_batch`，`payload` 有以下情况：
 
@@ -40,7 +40,7 @@ R3el 在 `DR3el.CMDB_NETWORK` 解析出的 `backend` 监听端点上，使用每
 
 `BatchProcessor` 预订唯一批次并将执行安排在应用事件循环中。`BatchRunner` 建立新的数据库连接并组装识别资源。监听线程继续接受工具提交。完成后处理器恢复空闲。预期的文件系统、HTTP 和数据库连接故障会被记录，并释放处理器；程序错误则继续传播。
 
-此接口假定工作区为空，不提供替换或清理。New Batch 永远不会暗中复用或覆盖已有工作区。这类请求在执行时失败，并记录到服务日志。系统不会自动重试：如果接受响应丢失，**不能断定**批次没有启动。事件日志记录批次和条目的结果。
+New Batch 可以替换已完成批次的工作区。正在处理的批次无法替换。超时后请先查看事件日志再决定是否重试。即使响应丢失，服务器也可能已接受请求。
 
 ## 提交识别结果
 

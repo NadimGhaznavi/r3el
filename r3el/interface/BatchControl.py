@@ -1,4 +1,4 @@
-"""Send batch commands from the HTTP control server to R3el."""
+"""Send batch commands from the control server or CLI to R3el."""
 
 from dataclasses import asdict
 

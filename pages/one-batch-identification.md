@@ -26,6 +26,28 @@ filenames and exits. It can reload a retained workspace and skip saved outcomes.
 Identification alone leaves source files untouched; this diagnostic path does
 not run the normal automatic import pipeline.
 
+## Start a batch from the command line
+
+With `r3el-server.service` running and a model URL configured, run
+`scripts/new-batch` from a checkout with its virtual environment. Service
+installation, upgrade and `scripts/install-cli.sh` also provide the command in the bin directory.
+
+```sh
+/opt/prod/r3el/bin/new-batch
+/opt/prod/r3el/bin/new-batch --input-directory /srv/incoming --output-directory /srv/movies --batch-size 20
+```
+
+The defaults are `/exports/disk1/archive/film` for incoming files,
+`/exports/disk1/archive/media/movies` for the destination and 10 for the batch
+size. Use absolute paths on the server. Use `--zmq-endpoint` to override the
+configured backend. The CLI sends one **New Batch** request directly to the
+batch server. It can replace a finished workspace and move files.
+
+Exit code 0 means the server accepted the request. Follow processing in
+**Control** or **Event log**. Code 2 indicates invalid arguments. Code 1
+indicates a busy server, rejection, configuration error or unconfirmed request.
+A busy server queues nothing. After a timeout, check progress before retrying.
+
 ## Components
 
 Workflow classes live directly in `r3el/app`, with prompts in `r3el/app/prompts`
