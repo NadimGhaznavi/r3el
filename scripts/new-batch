@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Use the checkout or installation's own environment from any directory.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+exec .venv/bin/python -B -m r3el.cli.NewBatch "$@"
