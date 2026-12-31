@@ -5,10 +5,10 @@ class DR3el:
     RAW_LOGS_ENABLED: Final[bool] = False
     HTTP_TIMEOUT_SECONDS: Final[int] = 300
 
-    VERSION: Final[str] = "6.15.0"
+    VERSION: Final[str] = "6.15.1"
     CMDB_SUBTYPE: Final[str] = "Media Manager"
     CMDB_SUPPLIER: Final[str] = "Nadim-Daniel"
-    CMDB_CODENAME: Final[str] = "Willow"
+    CMDB_CODENAME: Final[str] = "Tahiti"
 
     CMDB_DATABASES: Final[tuple[tuple[str, str], ...]] = (("R3el", "r3el"),)
     CMDB_NETWORK: Final[tuple[tuple[str, str, int], ...]] = (
